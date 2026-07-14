@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Turnierplan – Kicker Turnier</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #f5f6f8;
+    --card-bg: #ffffff;
+    --text: #1c1f24;
+    --muted: #5a6472;
+    --accent: #2d6cdf;
+    --border: #e2e5ea;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14161a;
+      --card-bg: #1e2126;
+      --text: #eef0f2;
+      --muted: #a0a8b4;
+      --accent: #6fa0f5;
+      --border: #2c3036;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    padding: 2rem 1rem;
+  }
+  main {
+    max-width: 780px;
+    margin: 0 auto;
+  }
+  h1 {
+    font-size: 1.9rem;
+    margin-bottom: 0.25rem;
+  }
+  .subtitle {
+    color: var(--muted);
+    margin-bottom: 2rem;
+  }
+  section.phase {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem 1.75rem;
+    margin-bottom: 1.75rem;
+  }
+  section.phase h2 {
+    font-size: 1.3rem;
+    margin-top: 0;
+    color: var(--accent);
+  }
+  section.phase h2 .phase-label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.2rem;
+  }
+  ul, ol {
+    padding-left: 1.4rem;
+    margin: 0.75rem 0;
+  }
+  ul ul {
+    margin: 0.4rem 0;
+  }
+  li {
+    margin-bottom: 0.5rem;
+  }
+  .total {
+    font-weight: 600;
+    margin-top: 1rem;
+  }
+  .group-summary {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin: 1rem 0;
+  }
+  .group-card {
+    flex: 1 1 220px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem;
+  }
+  .group-card h3 {
+    margin: 0 0 0.4rem;
+    font-size: 1.05rem;
+  }
+  .ko-list {
+    counter-reset: ko;
+    list-style: none;
+    padding-left: 0;
+  }
+  .ko-list li {
+    counter-increment: ko;
+    display: flex;
+    gap: 0.75rem;
+    align-items: baseline;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .ko-list li:last-child {
+    border-bottom: none;
+  }
+  .ko-list li::before {
+    content: counter(ko);
+    flex: none;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Turnierplan</h1>
+  <p class="subtitle">Ablauf des Turniers in zwei Phasen</p>
+
+  <section class="phase">
+    <h2><span class="phase-label">Phase 1</span>Die Gruppenphase</h2>
+    <p>Du teilst die Spieler in eine Gruppe A (5 Spieler) und eine Gruppe B (4 Spieler) auf.</p>
+
+    <div class="group-summary">
+      <div class="group-card">
+        <h3>Gruppe A (5 Spieler)</h3>
+        <ul>
+          <li>Jeder gegen jeden ergibt 10 Spiele.</li>
+          <li>Da 5 eine ungerade Zahl ist, muss in jeder Runde ein Spieler aussetzen (Pause haben).</li>
+        </ul>
+      </div>
+      <div class="group-card">
+        <h3>Gruppe B (4 Spieler)</h3>
+        <ul>
+          <li>Jeder gegen jeden ergibt 6 Spiele.</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="total">Gesamtanzahl Gruppenspiele: 16 Spiele.</p>
+  </section>
+
+  <section class="phase">
+    <h2><span class="phase-label">Phase 2</span>Die K.-o.-Phase (Finalrunde)</h2>
+    <p>Die jeweils Top 2 qualifizieren sich für das Halbfinale.</p>
+
+    <ol class="ko-list">
+      <li>Halbfinale 1: 1. Gruppe A vs. 2. Gruppe B</li>
+      <li>Halbfinale 2: 1. Gruppe B vs. 2. Gruppe A</li>
+      <li>Spiel um Platz 3: Verlierer HF 1 vs. Verlierer HF 2</li>
+      <li>Finale: Sieger HF 1 vs. Sieger HF 2</li>
+    </ol>
+
+    <p class="total">Gesamtanzahl K.-o.-Spiele: 4 Spiele.</p>
+  </section>
+</main>
+</body>
+</html>
